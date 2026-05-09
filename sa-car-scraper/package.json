@@ -1,0 +1,17 @@
+{
+  "name": "sa-car-scraper",
+  "version": "1.0.0",
+  "description": "Daily scraper for SA car listing sites — Honda Civic RS & Mazda 3 Astina",
+  "type": "module",
+  "scripts": {
+    "scrape": "node --experimental-sqlite scraper.js",
+    "scrape:debug": "cross-env HEADLESS=false node --experimental-sqlite scraper.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "nodemailer": "^6.9.13",
+    "playwright": "^1.44.0",
+    "playwright-extra": "^4.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}
