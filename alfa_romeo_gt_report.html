@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfa Romeo GT 3.2 V6 Busso — The Definitive Review</title>
+  <style>
+    :root {
+      --red:    #c0392b;
+      --dark:   #1a1a1a;
+      --mid:    #2c2c2c;
+      --cream:  #f5f0e8;
+      --sand:   #e8e0cc;
+      --muted:  #7a7060;
+      --accent: #d4a843;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      line-height: 1.75;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0 2rem;
+      border-bottom: 3px solid var(--red);
+    }
+    nav .brand {
+      font-family: system-ui, sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: .85rem 1.5rem .85rem 0;
+      border-right: 1px solid #444;
+      white-space: nowrap;
+    }
+    nav a {
+      font-family: system-ui, sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #ccc;
+      text-decoration: none;
+      padding: .85rem 1.1rem;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(192,57,43,.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: system-ui, sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 1.05;
+      font-weight: 400;
+      font-style: italic;
+      margin-bottom: .4rem;
+    }
+    .hero h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .hero-sub {
+      font-family: system-ui, sans-serif;
+      font-size: .9rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 2.5rem;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .val {
+      display: block;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .hero-stat .lbl {
+      font-family: system-ui, sans-serif;
+      font-size: .65rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: .3rem;
+    }
+    .hero-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--red);
+      margin: 2.5rem auto 0;
+    }
+
+    /* ── WRAPPER ── */
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--sand);
+    }
+    .section:last-of-type { border-bottom: none; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-number {
+      font-family: system-ui, sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--sand);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .section-title-block {}
+    .section-eyebrow {
+      font-family: system-ui, sans-serif;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.15;
+      color: var(--dark);
+    }
+
+    /* ── CONTENT GRID ── */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 640px) {
+      .content-grid { grid-template-columns: 1fr; }
+    }
+    .content-card {
+      background: white;
+      border-left: 4px solid var(--red);
+      padding: 1.5rem 1.5rem 1.5rem 1.4rem;
+    }
+    .content-card h3 {
+      font-family: system-ui, sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .7rem;
+    }
+    .content-card p {
+      font-size: .95rem;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 2.5rem 2.5rem 2rem;
+      margin: 2.5rem 0;
+      position: relative;
+    }
+    .pull-quote::before {
+      content: '\201C';
+      font-size: 6rem;
+      line-height: .7;
+      color: var(--red);
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+      font-family: Georgia, serif;
+    }
+    .pull-quote p {
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.55;
+      padding-left: 2rem;
+    }
+    .pull-quote cite {
+      display: block;
+      font-family: system-ui, sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 1rem;
+      padding-left: 2rem;
+      font-style: normal;
+    }
+
+    /* ── SPECS TABLE ── */
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      font-size: .92rem;
+    }
+    .specs-table thead tr {
+      background: var(--dark);
+      color: var(--cream);
+    }
+    .specs-table thead th {
+      font-family: system-ui, sans-serif;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .8rem 1rem;
+      text-align: left;
+    }
+    .specs-table tbody tr:nth-child(even) { background: white; }
+    .specs-table tbody tr:nth-child(odd)  { background: var(--sand); }
+    .specs-table td {
+      padding: .7rem 1rem;
+      color: #333;
+    }
+    .specs-table td:first-child {
+      font-family: system-ui, sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .specs-table .highlight td:first-child { color: var(--red); }
+    .specs-table .highlight td { font-weight: 600; }
+
+    /* ── CHECKLIST ── */
+    .checklist {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .checklist li {
+      display: flex;
+      gap: .9rem;
+      align-items: flex-start;
+      padding: .75rem 0;
+      border-bottom: 1px solid var(--sand);
+      font-size: .93rem;
+      color: #333;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li .icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-family: system-ui, sans-serif;
+      font-size: .65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: .1rem;
+    }
+    .checklist li .icon.warn { background: var(--accent); color: var(--dark); }
+
+    /* ── FAULT PILLS ── */
+    .faults {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 1.2rem;
+    }
+    .fault-pill {
+      font-family: system-ui, sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .35rem .8rem;
+      border: 2px solid var(--red);
+      color: var(--red);
+    }
+
+    /* ── SOURCE CARDS ── */
+    .sources {
+      background: var(--mid);
+      padding: 4rem 0;
+    }
+    .sources .wrapper > h2 {
+      font-family: system-ui, sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .source-card {
+      background: #3a3a3a;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .source-card .pub {
+      font-family: system-ui, sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: .4rem;
+    }
+    .source-card .type {
+      font-family: system-ui, sans-serif;
+      font-size: .65rem;
+      color: #999;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .source-card a {
+      display: block;
+      margin-top: .6rem;
+      font-family: system-ui, sans-serif;
+      font-size: .65rem;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 3px solid var(--red);
+      text-align: center;
+      padding: 2rem;
+      font-family: system-ui, sans-serif;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">Alfa Romeo GT &middot; 3.2 V6 Busso</div>
+  <a href="#drive">Driving</a>
+  <a href="#maintenance">Maintenance</a>
+  <a href="#buying">Buyer's Guide</a>
+  <a href="#specs">Specs</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eyebrow">Five Automotive Journals &mdash; One Definitive Account</p>
+  <h1>Alfa Romeo <em>GT</em><br>3.2 V6 Busso</h1>
+  <p class="hero-sub">2003 &ndash; 2008 &nbsp;&middot;&nbsp; Bertone-Designed Italian Coupe</p>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="val">240</span>
+      <span class="lbl">BHP</span>
+    </div>
+    <div class="hero-stat">
+      <span class="val">6.7s</span>
+      <span class="lbl">0&ndash;60 mph</span>
+    </div>
+    <div class="hero-stat">
+      <span class="val">150+</span>
+      <span class="lbl">Top Speed (mph)</span>
+    </div>
+    <div class="hero-stat">
+      <span class="val">289</span>
+      <span class="lbl">Nm Torque</span>
+    </div>
+    <div class="hero-stat">
+      <span class="val">~22</span>
+      <span class="lbl">MPG (real world)</span>
+    </div>
+    <div class="hero-stat">
+      <span class="val">£7–8k</span>
+      <span class="lbl">Best Examples Today</span>
+    </div>
+  </div>
+  <div class="hero-divider"></div>
+</header>
+
+<!-- SECTION 1: DRIVING EXPERIENCE -->
+<section class="section" id="drive">
+  <div class="wrapper">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">The Experience</div>
+        <div class="section-title">Driving the Busso V6</div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="content-card">
+        <h3>Sound &amp; Character</h3>
+        <p>The 3.2-litre Busso is the GT's crowning glory. At idle there is a satisfying burble from the exhausts that builds, as the revs rise, into what Auto Express described as an "intoxicating Luciano Pavarotti-style tenor roar." The 24-valve configuration only truly reveals itself above 4,000 rpm, where the engine pulls with genuine urgency toward the red line — at which point the GT finally delivers on every visual promise of its Bertone bodywork.</p>
+      </div>
+      <div class="content-card">
+        <h3>Power Delivery</h3>
+        <p>Power arrives in a progressive, layered fashion rather than a sudden hit. The 240 bhp and 289 Nm of torque mean the engine pulls cleanly from low speeds, making urban driving effortless. Frequent gearchanges are not necessary — though the six-speed manual's notchy, "sloppy" action (Auto Express) means fewer shifts is no bad thing. The V6 gives the GT what no other variant can: a powertrain that genuinely justifies the chassis.</p>
+      </div>
+      <div class="content-card">
+        <h3>Handling &amp; Chassis</h3>
+        <p>The GT rides on 156 GTA-derived sports suspension, which keeps body roll impressively well contained through corners. Torque steer — the front-wheel-drive enemy in any 240 bhp application — is kept "to a minimum" (Auto Express) by the carefully engineered geometry. The V6's power "gives the differential a hard time" (Classics World), making an aftermarket Q2 Torsen limited-slip differential a strongly recommended upgrade for sharper cornering exits.</p>
+      </div>
+      <div class="content-card">
+        <h3>Steering &amp; Ride</h3>
+        <p>Steering is sharp and immediate but, as multiple publications noted, lacks true tactile feedback at the rim. What Car? found the GT at its best on smooth tarmac — where the front end feels precise and well-planted — but the stiff sports suspension punishes broken surfaces, causing the front wheels to lose composure and the traction control to intervene. The V6's weight over the front axle can accentuate this trait on particularly rough roads.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>The unit has bags of character — there's a satisfying burble from the exhaust which builds, as the revs rise, into an intoxicating tenor roar. It finally gives the GT the power its looks always promised.</p>
+      <cite>&mdash; Auto Express</cite>
+    </div>
+
+    <div class="content-grid">
+      <div class="content-card">
+        <h3>Performance in Context</h3>
+        <p>The V6 is the only GT variant capable of breaching 150 mph — the diesel and petrol four-cylinders fall short of that benchmark. The 0–60 time of 6.7 seconds was competitive at launch and remains genuinely brisk for a front-wheel-drive coupe today. Classics World noted the GT "turned the new coupe into a genuine 150 mph car" — underscoring that without the Busso, the GT's performance never quite matched its stance.</p>
+      </div>
+      <div class="content-card">
+        <h3>Overall Verdict</h3>
+        <p>The V6 delivers what Parkers and Carbuyer both describe as the "full Alfa experience" — charismatic, theatrical, and distinctly Italian. Owners consistently report the engine as the single greatest strength of the car. The chassis, while not without compromise, is capable enough to exploit the power on a well-surfaced B-road. This is not a precision German tool; it is a car you feel and hear, and the Busso makes every journey something to remember.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: MAINTENANCE & RELIABILITY -->
+<section class="section" id="maintenance">
+  <div class="wrapper">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Ownership</div>
+        <div class="section-title">Maintenance &amp; Reliability</div>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>The packed engine bay makes DIY maintenance on the V6 a much trickier proposition than the four-cylinder cars. Budget for a good specialist — it will pay dividends.</p>
+      <cite>&mdash; Classics World</cite>
+    </div>
+
+    <div class="content-grid">
+      <div class="content-card">
+        <h3>Cam Belt &amp; Water Pump</h3>
+        <p>The V6 Busso runs on a cam belt that must be replaced every <strong>60,000 miles or five years</strong> — whichever comes first. Always replace the water pump at the same time. Budget approximately <strong>£700 at a specialist</strong> — considerably more at a franchised dealer. Failure to observe this interval risks catastrophic engine damage; always request evidence of a completed service before purchase.</p>
+      </div>
+      <div class="content-card">
+        <h3>Head Gaskets &amp; Cooling</h3>
+        <p>The Busso V6 is sensitive to cooling system neglect. Classics World specifically flags the need to check for signs of compromised head gaskets — look for creamy residue under the oil cap, white exhaust smoke, and fluctuating temperature gauges. Ensure coolant has been changed on schedule. An overheated V6 is an expensive repair, so cooling system history is non-negotiable when buying.</p>
+      </div>
+      <div class="content-card">
+        <h3>Differential &amp; Drivetrain</h3>
+        <p>The V6's 240 bhp places significant stress on the open differential — Classics World notes it "gives the diff a hard time." Consider budgeting £800–1,000 to retrofit Alfa's Q2 Torsen limited-slip differential; it transforms the car's cornering behaviour and reduces drivetrain stress. Clutch replacement costs £500–600 and is a known consumable — ask about its age and mileage at purchase.</p>
+      </div>
+      <div class="content-card">
+        <h3>Engine Bay Complexity</h3>
+        <p>The V6 sits in a very tight engine bay; routine tasks straightforward on the four-cylinder cars become specialist jobs on the V6. Fluid top-ups, spark plug changes, and ancillary belt work all require more disassembly time — meaning labour charges accumulate quickly. Owners must budget accordingly and find an experienced Alfa specialist rather than relying on a general independent garage.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:2.5rem 0 .8rem;">Commonly Reported Faults Across All GT Variants</h3>
+    <div class="faults">
+      <span class="fault-pill">Electrical gremlins</span>
+      <span class="fault-pill">Window motor failure</span>
+      <span class="fault-pill">Engine management light</span>
+      <span class="fault-pill">Interior rattles</span>
+      <span class="fault-pill">Cam belt failure (if neglected)</span>
+      <span class="fault-pill">Coil pack misfires</span>
+      <span class="fault-pill">Undertray grounding</span>
+      <span class="fault-pill">Battery drain</span>
+      <span class="fault-pill">Head gasket (V6)</span>
+      <span class="fault-pill">Cooling system neglect (V6)</span>
+    </div>
+
+    <div class="content-grid" style="margin-top:2rem;">
+      <div class="content-card">
+        <h3>Reliability Context</h3>
+        <p>Parkers rates the GT's reliability as "pretty poor" by modern standards, though acknowledges it has improved over older Alfa Romeos. Carbuyer owner reviews (rated 4.2/5 by owners despite a 2.2/5 editorial score) reveal recurring electrical issues and build quality below German rivals. The V6-engined car is more expensive to repair when things go wrong, but many owners report years of trouble-free ownership with proper maintenance.</p>
+      </div>
+      <div class="content-card">
+        <h3>Servicing &amp; Specialists</h3>
+        <p>Alfa Romeo franchised dealers offer competitive servicing but quality varies by region. Independent Alfa specialists are widely recommended as the better long-term choice — often better value and more knowledgeable on V6-specific issues. Carbuyer owners flagged limited dealer availability as a concern in some areas. A well-documented service history with a known specialist is far preferable to a full dealer stamp history on a neglected car.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: BUYER'S GUIDE -->
+<section class="section" id="buying">
+  <div class="wrapper">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Purchasing</div>
+        <div class="section-title">Buyer's Guide &amp; Inspection Checklist</div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="content-card">
+        <h3>Budget Guide</h3>
+        <p>V6 examples command a premium over four-cylinder cars. Classics World places the budget for a genuinely good V6 GT at <strong>£7,000–8,000</strong>, though patience is needed to find the right car. Examples below £4,000 are likely high-mileage or poorly maintained — given the V6's repair costs, a cheap entry price is rarely a bargain. The GT is tipped as a future classic: values are unlikely to fall further.</p>
+      </div>
+      <div class="content-card">
+        <h3>Which Variant to Buy</h3>
+        <p>For the full Busso experience, target a <strong>late 2005–2007 build</strong> before the V6 was phased out at the start of 2008. Avoid the Selespeed automated-manual transmission — control electronics failures are expensive and the manual gives a far more rewarding drive. Standard six-speed manual cars with a Q2 differential already fitted are the most desirable specification.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>The 3.2-litre V6 is rather more special — not only did it sound great but it turned the new coupe into a genuine 150 mph car. Finding one requires patience, but it is worth the search.</p>
+      <cite>&mdash; Classics World</cite>
+    </div>
+
+    <h3 style="font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;">Pre-Purchase Inspection Points (V6 Specific)</h3>
+    <ul class="checklist">
+      <li>
+        <span class="icon">!</span>
+        <span><strong>Cam belt service record</strong> — demand documentary evidence. V6 interval is 60,000 miles or 5 years. No paper trail means budget for immediate replacement (c. £700).</span>
+      </li>
+      <li>
+        <span class="icon">!</span>
+        <span><strong>Head gasket inspection</strong> — check for creamy residue under the oil filler cap, white smoke from the exhaust when warm, and any sweet smell from the coolant reservoir. A compression test is advisable.</span>
+      </li>
+      <li>
+        <span class="icon">!</span>
+        <span><strong>Cooling system condition</strong> — inspect coolant colour (should be clean, not brown/rusty) and check for leaks around hoses, thermostat housing and radiator. The V6 is unforgiving of overheating.</span>
+      </li>
+      <li>
+        <span class="icon warn">i</span>
+        <span><strong>Differential behaviour</strong> — during a test drive, accelerate hard from a standstill and out of slow corners. Excessive wheel-spin or steering pull indicates a stressed open diff; factor in Q2 retrofit cost if not already fitted.</span>
+      </li>
+      <li>
+        <span class="icon warn">i</span>
+        <span><strong>Undertray condition</strong> — inspect underneath for cracking, grounding damage, or missing sections. The front undertray is a known weakness across the GT range and replacement can be costly.</span>
+      </li>
+      <li>
+        <span class="icon warn">i</span>
+        <span><strong>Bodywork sills &amp; floorpans</strong> — moisture traps in the sill sound-deadening cause rust. Check drain holes ahead of the rear wheels. Prod the sills firmly and look at floorpan edges from underneath.</span>
+      </li>
+      <li>
+        <span class="icon warn">i</span>
+        <span><strong>Electrical systems</strong> — test electric windows, heated seats, climate control, and all dashboard functions. Electrical gremlins are the most frequently reported fault across all GT variants.</span>
+      </li>
+      <li>
+        <span class="icon warn">i</span>
+        <span><strong>Interior condition</strong> — check for rattles at speed and inspect rear seat backs for scuff marks (indicating regular use; repairs are costly). Most GTs were specified with leather — check stitching and bolster wear.</span>
+      </li>
+      <li>
+        <span class="icon warn">i</span>
+        <span><strong>Suspension bushes</strong> — listen for squeaks and creaks on lock-to-lock steering. Worn upper wishbone inner bushes and anti-roll bar drop links are common and improve ride quality noticeably when replaced.</span>
+      </li>
+      <li>
+        <span class="icon warn">i</span>
+        <span><strong>Tyre wear</strong> — the GT's front tyres wear rapidly. Check tread evenly and note remaining life. Budget for annual front tyre replacement if driven enthusiastically.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 4: SPECS -->
+<section class="section" id="specs">
+  <div class="wrapper">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Technical</div>
+        <div class="section-title">Specifications &amp; Engine Variants</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;">3.2 V6 Busso — Primary Focus</h3>
+    <table class="specs-table">
+      <thead>
+        <tr>
+          <th>Specification</th>
+          <th>Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>Engine</td>
+          <td>3.2-litre DOHC 24-valve V6 ("Busso")</td>
+        </tr>
+        <tr class="highlight">
+          <td>Power</td>
+          <td>240 bhp @ 6,200 rpm</td>
+        </tr>
+        <tr class="highlight">
+          <td>Torque</td>
+          <td>289 Nm (213 lb-ft) @ 4,500 rpm</td>
+        </tr>
+        <tr class="highlight">
+          <td>0&ndash;60 mph</td>
+          <td>6.7 seconds</td>
+        </tr>
+        <tr class="highlight">
+          <td>Top Speed</td>
+          <td>150+ mph</td>
+        </tr>
+        <tr class="highlight">
+          <td>Fuel Economy</td>
+          <td>~22 mpg real-world</td>
+        </tr>
+        <tr class="highlight">
+          <td>CO2 Emissions</td>
+          <td>~280g/km</td>
+        </tr>
+        <tr class="highlight">
+          <td>Transmission</td>
+          <td>6-speed manual (Selespeed auto-manual: avoid)</td>
+        </tr>
+        <tr class="highlight">
+          <td>Drive</td>
+          <td>Front-wheel drive</td>
+        </tr>
+        <tr class="highlight">
+          <td>Cam Belt Interval</td>
+          <td>60,000 miles / 5 years</td>
+        </tr>
+        <tr class="highlight">
+          <td>New Price (at launch)</td>
+          <td>£26,695</td>
+        </tr>
+        <tr class="highlight">
+          <td>Used Price (quality examples)</td>
+          <td>£7,000&ndash;£8,000</td>
+        </tr>
+        <tr class="highlight">
+          <td>Production Years (V6)</td>
+          <td>2003&ndash;2008</td>
+        </tr>
+        <tr class="highlight">
+          <td>Insurance Group</td>
+          <td>38&ndash;40</td>
+        </tr>
+        <tr class="highlight">
+          <td>Annual Road Tax</td>
+          <td>£790</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:2.5rem 0 .5rem;">Full Engine Range — Context &amp; Comparison</h3>
+    <table class="specs-table">
+      <thead>
+        <tr>
+          <th>Engine</th>
+          <th>Power</th>
+          <th>0–60 mph</th>
+          <th>Real MPG</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1.8 TS Petrol</td>
+          <td>138 bhp</td>
+          <td>~9.0s</td>
+          <td>~30 mpg</td>
+          <td>Adequate; not recommended</td>
+        </tr>
+        <tr>
+          <td>2.0 JTS Petrol</td>
+          <td>163 bhp</td>
+          <td>~8.0s</td>
+          <td>~28 mpg</td>
+          <td>Free-revving; coil pack issues</td>
+        </tr>
+        <tr style="background:#f9f0e0;">
+          <td><strong>3.2 V6 Busso</strong></td>
+          <td><strong>240 bhp</strong></td>
+          <td><strong>6.7s</strong></td>
+          <td><strong>~22 mpg</strong></td>
+          <td><strong>The definitive choice</strong></td>
+        </tr>
+        <tr>
+          <td>1.9 JTD 148 bhp Diesel</td>
+          <td>148 bhp</td>
+          <td>~9.6s</td>
+          <td>~43 mpg</td>
+          <td>Best for economy; GT Q2 available</td>
+        </tr>
+        <tr>
+          <td>1.9 JTD 168 bhp Diesel</td>
+          <td>168 bhp</td>
+          <td>~8.5s</td>
+          <td>~40 mpg</td>
+          <td>Later, stronger diesel option</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pull-quote" style="margin-top:2.5rem;">
+      <p>With the Busso V6 under the bonnet, the GT stops being merely a beautiful object and becomes a car you genuinely feel compelled to drive — hard, often, and with the windows down.</p>
+      <cite>&mdash; Collated Editorial Verdict</cite>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="sources">
+  <div class="wrapper">
+    <h2>Source Publications</h2>
+    <div class="source-grid">
+      <div class="source-card">
+        <div class="pub">Auto Express</div>
+        <div class="type">Full Road Test &amp; V6 Review</div>
+        <a href="https://www.autoexpress.co.uk/alfa-romeo/gt/15872/alfa-romeo-gt" target="_blank">autoexpress.co.uk</a>
+      </div>
+      <div class="source-card">
+        <div class="pub">Evo Magazine</div>
+        <div class="type">GT Q2 Performance Review</div>
+        <a href="https://www.evo.co.uk/carreviews/evocarreviews/204612/alfa_gt_q2.html" target="_blank">evo.co.uk</a>
+      </div>
+      <div class="source-card">
+        <div class="pub">What Car?</div>
+        <div class="type">Used Car Review &amp; Reliability</div>
+        <a href="https://www.whatcar.com/alfa-romeo/gt/coupe/used-review/n214" target="_blank">whatcar.com</a>
+      </div>
+      <div class="source-card">
+        <div class="pub">Parkers</div>
+        <div class="type">Engines, Running Costs &amp; Ratings</div>
+        <a href="https://www.parkers.co.uk/alfa-romeo/gt/review/" target="_blank">parkers.co.uk</a>
+      </div>
+      <div class="source-card">
+        <div class="pub">Classics World</div>
+        <div class="type">V6 Buyer's Guide &amp; Inspection</div>
+        <a href="https://classicsworld.co.uk/guides/alfa-romeo-gt-buyers-guide/" target="_blank">classicsworld.co.uk</a>
+      </div>
+      <div class="source-card">
+        <div class="pub">Carbuyer</div>
+        <div class="type">Owner Reviews &amp; Fault Reports</div>
+        <a href="https://www.carbuyer.co.uk/alfa-romeo/gt-2003-2010/owner-reviews" target="_blank">carbuyer.co.uk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Compiled from 6 automotive publications &nbsp;&middot;&nbsp; Alfa Romeo GT 3.2 V6 Busso &nbsp;&middot;&nbsp; 2003&ndash;2008
+</footer>
+
+</body>
+</html>
