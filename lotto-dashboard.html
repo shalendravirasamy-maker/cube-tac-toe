@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA Lottery — 6-Month Analysis</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+/* ── Reset & base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  min-height: 100vh;
+}
+
+/* ── CSS custom properties ────────────────────────────── */
+:root {
+  --surface: #161b22;
+  --surface2: #1c2128;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text2: #8b949e;
+  --radius: 10px;
+  --gap: 16px;
+
+  --lotto-color: #3fb950;
+  --lotto_plus_1-color: #26a641;
+  --lotto_plus_2-color: #196c2e;
+  --powerball-color: #a371f7;
+  --powerball_plus-color: #7c4dff;
+  --daily_lotto-color: #d29922;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+#header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 24px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+#header h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+#header h1 span { color: var(--text2); font-weight: 400; font-size: 1rem; }
+#meta-row {
+  display: flex;
+  gap: 20px;
+  margin: 6px 0 14px;
+  flex-wrap: wrap;
+}
+.meta-chip {
+  font-size: 0.78rem;
+  color: var(--text2);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2px 10px;
+}
+.meta-chip strong { color: var(--text); }
+
+/* ── Tabs ─────────────────────────────────────────────── */
+#tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0;
+}
+#tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  padding: 9px 18px;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+  border-radius: 6px 6px 0 0;
+}
+.tab-btn:hover { color: var(--text); background: var(--surface2); }
+.tab-btn.active {
+  color: var(--game-color, #3fb950);
+  border-bottom-color: var(--game-color, #3fb950);
+  background: var(--surface2);
+}
+
+/* ── Main content ─────────────────────────────────────── */
+#main { max-width: 1400px; margin: 0 auto; padding: 24px; }
+.game-panel { display: none; }
+.game-panel.active { display: block; }
+
+/* ── Stats cards ──────────────────────────────────────── */
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.stat-card .label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+.stat-card .value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--game-color, #3fb950);
+}
+.stat-card .sub {
+  font-size: 0.78rem;
+  color: var(--text2);
+  margin-top: 4px;
+}
+
+/* ── Section titles ───────────────────────────────────── */
+.section-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text2);
+  margin: 24px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Heatmap ──────────────────────────────────────────── */
+.heatmap-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: var(--gap);
+}
+.heatmap {
+  display: grid;
+  gap: 6px;
+}
+.hm-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  padding: 6px 2px 4px;
+  cursor: default;
+  transition: transform 0.1s;
+  min-width: 48px;
+  min-height: 58px;
+}
+.hm-cell:hover { transform: scale(1.08); z-index: 2; position: relative; }
+.hm-cell .hm-num {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.hm-cell .hm-count {
+  font-size: 0.62rem;
+  opacity: 0.8;
+  margin-top: 3px;
+  color: rgba(255,255,255,0.75);
+}
+.hm-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.72rem;
+  color: var(--text2);
+}
+.hm-legend-bar {
+  flex: 1;
+  max-width: 200px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #1e3a5f, #4a90c4, #e67e22, #c0392b);
+}
+
+/* ── Charts row ───────────────────────────────────────── */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.chart-card h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text2);
+  margin-bottom: 12px;
+}
+.chart-wrap { position: relative; }
+
+/* ── Probability table ────────────────────────────────── */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: var(--gap);
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+.table-wrap th {
+  padding: 10px 14px;
+  background: var(--surface2);
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text2);
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.table-wrap th:hover { color: var(--text); }
+.table-wrap th.sorted-asc::after { content: " ↑"; }
+.table-wrap th.sorted-desc::after { content: " ↓"; }
+.table-wrap td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.table-wrap tr:last-child td { border-bottom: none; }
+.table-wrap tr:hover td { background: var(--surface2); }
+.table-wrap td.num-col { font-weight: 700; color: var(--game-color, #3fb950); }
+.deviation { font-weight: 600; }
+.deviation.positive { color: #3fb950; }
+.deviation.negative { color: #f85149; }
+.deviation.neutral { color: var(--text2); }
+
+/* ── Recent draws ─────────────────────────────────────── */
+.recent-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: var(--gap);
+}
+.recent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.recent-header h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text2);
+}
+.recent-header .toggle-icon { color: var(--text2); font-size: 1rem; }
+.recent-body { padding: 0; }
+.recent-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.recent-row:last-child { border-bottom: none; }
+.recent-row:hover { background: var(--surface2); }
+.draw-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 110px;
+}
+.draw-date { font-size: 0.82rem; font-weight: 600; }
+.draw-no { font-size: 0.7rem; color: var(--text2); }
+.balls { display: flex; gap: 6px; flex-wrap: wrap; }
+.ball {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 2px solid;
+  flex-shrink: 0;
+}
+.ball.main {
+  background: #0d1117;
+  border-color: var(--game-color, #3fb950);
+  color: var(--game-color, #3fb950);
+}
+.ball.bonus {
+  background: var(--game-color, #3fb950);
+  border-color: var(--game-color, #3fb950);
+  color: #0d1117;
+}
+.ball-separator {
+  color: var(--text2);
+  font-size: 1.1rem;
+  line-height: 36px;
+}
+
+/* ── Bonus heatmap (for Powerball) ───────────────────── */
+.bonus-section { margin-top: 24px; }
+.bonus-section .section-title { margin-top: 0; }
+
+/* ── Error banner ─────────────────────────────────────── */
+#error-banner {
+  display: none;
+  margin: 32px auto;
+  max-width: 640px;
+  background: #2d1117;
+  border: 1px solid #f85149;
+  border-radius: var(--radius);
+  padding: 24px 28px;
+}
+#error-banner h2 { color: #f85149; margin-bottom: 12px; font-size: 1rem; }
+#error-banner p { color: var(--text2); font-size: 0.87rem; line-height: 1.6; }
+#error-banner code {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: monospace;
+  color: #79c0ff;
+}
+#error-banner pre {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-family: monospace;
+  color: #79c0ff;
+  white-space: pre-wrap;
+}
+#error-banner .err-type { color: #f85149; font-weight: 700; }
+
+/* ── Loading ──────────────────────────────────────────── */
+#loading {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--text2);
+}
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: #3fb950;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── No data state ────────────────────────────────────── */
+.no-data {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text2);
+  font-size: 0.9rem;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .charts-row { grid-template-columns: 1fr 1fr; }
+  .charts-row .chart-card:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  #header { padding: 14px 14px 0; }
+  #main { padding: 14px; }
+  .charts-row { grid-template-columns: 1fr; }
+  .tab-btn { padding: 8px 12px; font-size: 0.78rem; }
+  .hm-cell { min-width: 38px; min-height: 46px; }
+  .hm-cell .hm-num { font-size: 0.82rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ── Header ─────────────────────────────────────────── -->
+<div id="header">
+  <h1>SA National Lottery <span>— 6-Month Analysis</span></h1>
+  <div id="meta-row">
+    <div class="meta-chip">Updated: <strong id="meta-updated">—</strong></div>
+    <div class="meta-chip">Period: <strong id="meta-period">—</strong></div>
+    <div class="meta-chip">Source: <strong>nationallottery.co.za</strong></div>
+  </div>
+  <div id="tabs"></div>
+</div>
+
+<!-- ── Main ───────────────────────────────────────────── -->
+<div id="main">
+  <div id="loading"><div class="spinner"></div>Loading lottery data…</div>
+  <div id="error-banner"></div>
+  <div id="panels"></div>
+</div>
+
+<script>
+'use strict';
+
+// ── Game configuration ───────────────────────────────────
+const GAME_CONFIG = {
+  lotto:         { label: 'Lotto',         color: '#3fb950', cols: 8  },
+  lotto_plus_1:  { label: 'Lotto Plus 1',  color: '#26a641', cols: 8  },
+  lotto_plus_2:  { label: 'Lotto Plus 2',  color: '#196c2e', cols: 8  },
+  powerball:     { label: 'Powerball',     color: '#a371f7', cols: 10 },
+  powerball_plus:{ label: 'Powerball Plus',color: '#7c4dff', cols: 10 },
+  daily_lotto:   { label: 'Daily Lotto',   color: '#d29922', cols: 9  },
+};
+
+// Chart.js instances stored to allow destroy/re-init
+const _charts = {};
+
+// ── Error display ─────────────────────────────────────────
+function showError(type, detail) {
+  document.getElementById('loading').style.display = 'none';
+  const banner = document.getElementById('error-banner');
+  banner.style.display = 'block';
+
+  let html = '';
+  if (type === 'cors') {
+    html = `
+      <h2>⚠ Cannot load data file directly</h2>
+      <p>Your browser blocked the data file because it was opened with the
+      <code>file://</code> protocol. You need a local web server:</p>
+      <pre>1. Open a terminal in the project folder
+2. Run:  python -m http.server 8080
+3. Open: http://localhost:8080/lotto-dashboard.html</pre>
+      <p>Then make sure you have run the scraper first:</p>
+      <pre>pip install -r requirements.txt
+playwright install chromium
+python scraper.py</pre>`;
+  } else if (type === 'not_found') {
+    html = `
+      <h2>⚠ lotto-data.json not found</h2>
+      <p>Run the scraper to generate the data file:</p>
+      <pre>pip install -r requirements.txt
+playwright install chromium
+python scraper.py</pre>
+      <p>Then serve the files locally:</p>
+      <pre>python -m http.server 8080
+→ open http://localhost:8080/lotto-dashboard.html</pre>`;
+  } else {
+    html = `
+      <h2>⚠ Failed to load data</h2>
+      <p class="err-type">${detail || 'Unknown error'}</p>
+      <p>Make sure <code>lotto-data.json</code> exists and is valid JSON,
+      and that you are serving files via <code>python -m http.server 8080</code>.</p>`;
+  }
+  banner.innerHTML = html;
+}
+
+// ── Statistics computation ────────────────────────────────
+function computeStats(draws, gameCfg) {
+  const { ball_range, pick_count, has_bonus, bonus_label, powerball_range } = gameCfg;
+  const [ballMin, ballMax] = ball_range;
+  const totalDraws = draws.length;
+  const theoreticalPct = (pick_count / (ballMax - ballMin + 1)) * 100;
+
+  // Frequency maps
+  const freq = {};
+  for (let i = ballMin; i <= ballMax; i++) freq[i] = 0;
+
+  const bonusFreq = {};
+  let bonusMin = ballMin, bonusMax = ballMax;
+  if (has_bonus && bonus_label === 'powerball' && powerball_range) {
+    [bonusMin, bonusMax] = powerball_range;
+  }
+  if (has_bonus) {
+    for (let i = bonusMin; i <= bonusMax; i++) bonusFreq[i] = 0;
+  }
+
+  const lastSeen = {};    // number → ISO date string
+  const bonusLastSeen = {};
+
+  for (const draw of draws) {
+    for (const n of draw.numbers) {
+      if (n >= ballMin && n <= ballMax) {
+        freq[n] = (freq[n] || 0) + 1;
+        if (!lastSeen[n] || draw.date > lastSeen[n]) lastSeen[n] = draw.date;
+      }
+    }
+    const bonusVal = draw[bonus_label];
+    if (has_bonus && bonusVal !== undefined && bonusVal !== null) {
+      if (bonusVal >= bonusMin && bonusVal <= bonusMax) {
+        bonusFreq[bonusVal] = (bonusFreq[bonusVal] || 0) + 1;
+        if (!bonusLastSeen[bonusVal] || draw.date > bonusLastSeen[bonusVal]) {
+          bonusLastSeen[bonusVal] = draw.date;
+        }
+      }
+    }
+  }
+
+  const today = new Date();
+  function overdueDays(num, ls) {
+    if (!ls[num]) return 9999;
+    return Math.floor((today - new Date(ls[num])) / 86400000);
+  }
+
+  const sorted = Object.keys(freq).map(n => {
+    const num = parseInt(n, 10);
+    const count = freq[num];
+    const actualPct = totalDraws > 0 ? (count / totalDraws) * 100 : 0;
+    return {
+      number: num,
+      count,
+      actualPct,
+      theoreticalPct,
+      deviation: actualPct - theoreticalPct,
+      overdueDays: overdueDays(num, lastSeen),
+    };
+  }).sort((a, b) => b.count - a.count);
+
+  const bonusSorted = has_bonus
+    ? Object.keys(bonusFreq).map(n => {
+        const num = parseInt(n, 10);
+        const count = bonusFreq[num];
+        const bonusRange = bonusMax - bonusMin + 1;
+        const bonusTheoreticalPct = (1 / bonusRange) * 100;
+        const actualPct = totalDraws > 0 ? (count / totalDraws) * 100 : 0;
+        return {
+          number: num,
+          count,
+          actualPct,
+          theoreticalPct: bonusTheoreticalPct,
+          deviation: actualPct - bonusTheoreticalPct,
+          overdueDays: overdueDays(num, bonusLastSeen),
+        };
+      }).sort((a, b) => b.count - a.count)
+    : [];
+
+  // Odd / even counts
+  let oddCount = 0, evenCount = 0, lowCount = 0, highCount = 0;
+  const mid = Math.floor((ballMin + ballMax) / 2);
+  for (const draw of draws) {
+    for (const n of draw.numbers) {
+      if (n % 2 !== 0) oddCount++; else evenCount++;
+      if (n <= mid) lowCount++; else highCount++;
+    }
+  }
+
+  const overdueSorted = [...sorted].sort((a, b) => b.overdueDays - a.overdueDays);
+
+  return {
+    totalDraws,
+    freq,
+    bonusFreq,
+    sorted,           // by frequency desc
+    bonusSorted,
+    hot10: sorted.slice(0, 10),
+    cold10: [...sorted].reverse().slice(0, 10),
+    mostFrequent: sorted[0],
+    leastFrequent: sorted[sorted.length - 1],
+    mostOverdue: overdueSorted[0],
+    oddCount,
+    evenCount,
+    lowCount,
+    highCount,
+    theoreticalPct,
+    lastSeen,
+    bonusLastSeen,
+  };
+}
+
+// ── Heatmap builder ───────────────────────────────────────
+function heatmapColor(count, minCount, maxCount) {
+  if (maxCount === minCount) return 'rgb(42,76,120)';
+  const t = (count - minCount) / (maxCount - minCount);
+  // Cold = steel blue (#2a4c78) → warm = amber (#e67e22) → hot = red (#c0392b)
+  let r, g, b;
+  if (t < 0.5) {
+    const s = t * 2;
+    r = Math.round(42  + s * (230 - 42));
+    g = Math.round(76  + s * (126 - 76));
+    b = Math.round(120 + s * (34  - 120));
+  } else {
+    const s = (t - 0.5) * 2;
+    r = Math.round(230 + s * (192 - 230));
+    g = Math.round(126 + s * (57  - 126));
+    b = Math.round(34  + s * (43  - 34));
+  }
+  return `rgb(${r},${g},${b})`;
+}
+
+function buildHeatmap(sorted, ballMin, ballMax, cols, containerEl, gameCfg) {
+  const counts = sorted.map(d => d.count);
+  const minC = Math.min(...counts);
+  const maxC = Math.max(...counts);
+  const freqMap = {};
+  sorted.forEach(d => { freqMap[d.number] = d; });
+
+  const totalCells = ballMax - ballMin + 1;
+  const rows = Math.ceil(totalCells / cols);
+  const grid = document.createElement('div');
+  grid.className = 'heatmap';
+  grid.style.gridTemplateColumns = `repeat(${cols}, minmax(44px, 1fr))`;
+
+  for (let n = ballMin; n <= ballMax; n++) {
+    const d = freqMap[n] || { number: n, count: 0, actualPct: 0, theoreticalPct: gameCfg.theoreticalPct || 0, deviation: 0 };
+    const color = heatmapColor(d.count, minC, maxC);
+    const textColor = d.count > (minC + maxC) * 0.4 ? '#fff' : '#eee';
+
+    const cell = document.createElement('div');
+    cell.className = 'hm-cell';
+    cell.style.background = color;
+    cell.title = [
+      `Ball ${n}`,
+      `Drawn: ${d.count}× in ${gameCfg.totalDraws || '?'} draws`,
+      `Actual:      ${d.actualPct.toFixed(2)}%`,
+      `Theoretical: ${(d.theoreticalPct || 0).toFixed(2)}%`,
+      `Deviation:   ${d.deviation >= 0 ? '+' : ''}${d.deviation.toFixed(2)}%`,
+      `Last drawn:  ${(gameCfg.lastSeen || {})[n] || 'Never in period'}`,
+    ].join('\n');
+
+    cell.innerHTML = `
+      <span class="hm-num" style="color:${textColor}">${n}</span>
+      <span class="hm-count" style="color:${textColor}">${d.count}×</span>
+    `;
+    grid.appendChild(cell);
+  }
+
+  containerEl.appendChild(grid);
+
+  // Legend
+  const legend = document.createElement('div');
+  legend.className = 'hm-legend';
+  legend.innerHTML = `
+    <span>Cold</span>
+    <div class="hm-legend-bar"></div>
+    <span>Hot</span>
+  `;
+  containerEl.appendChild(legend);
+}
+
+// ── Chart builders ────────────────────────────────────────
+function buildFreqChart(sorted, gameId, color, canvasEl) {
+  const top15 = sorted.slice(0, 15);
+  const chartId = `freq-${gameId}`;
+  if (_charts[chartId]) { _charts[chartId].destroy(); delete _charts[chartId]; }
+
+  _charts[chartId] = new Chart(canvasEl, {
+    type: 'bar',
+    data: {
+      labels: top15.map(d => `#${d.number}`),
+      datasets: [{
+        label: 'Times drawn',
+        data: top15.map(d => d.count),
+        backgroundColor: color + 'cc',
+        borderColor: color,
+        borderWidth: 1,
+        borderRadius: 4,
+      }],
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.raw}× drawn`,
+          },
+        },
+      },
+      scales: {
+        x: {
+          ticks: { color: '#8b949e', font: { size: 11 } },
+          grid: { color: '#30363d' },
+        },
+        y: {
+          ticks: { color: '#e6edf3', font: { size: 11, weight: '600' } },
+          grid: { display: false },
+        },
+      },
+    },
+  });
+}
+
+function buildDoughnut(canvasEl, labels, values, colors, chartId) {
+  if (_charts[chartId]) { _charts[chartId].destroy(); delete _charts[chartId]; }
+  _charts[chartId] = new Chart(canvasEl, {
+    type: 'doughnut',
+    data: {
+      labels,
+      datasets: [{
+        data: values,
+        backgroundColor: colors,
+        borderColor: '#161b22',
+        borderWidth: 2,
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { color: '#8b949e', font: { size: 11 }, padding: 10, boxWidth: 12 },
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.label}: ${ctx.raw.toLocaleString()} (${((ctx.raw / ctx.dataset.data.reduce((a,b)=>a+b,0))*100).toFixed(1)}%)`,
+          },
+        },
+      },
+    },
+  });
+}
+
+// ── Sortable table ────────────────────────────────────────
+function buildTable(sorted, gameId, color, tableEl) {
+  let sortCol = 'count', sortDir = -1;
+
+  function render(data) {
+    let rows = [...data];
+    rows.sort((a, b) => {
+      const av = a[sortCol], bv = b[sortCol];
+      return (av < bv ? -1 : av > bv ? 1 : 0) * sortDir;
+    });
+
+    // Header
+    const cols = [
+      { key: 'number',         label: 'Ball'      },
+      { key: 'count',          label: 'Times Drawn'},
+      { key: 'actualPct',      label: 'Actual %'  },
+      { key: 'theoreticalPct', label: 'Expected %'},
+      { key: 'deviation',      label: 'Deviation' },
+      { key: 'overdueDays',    label: 'Days Since Drawn'},
+    ];
+
+    let html = '<table><thead><tr>';
+    for (const col of cols) {
+      const cls = sortCol === col.key ? (sortDir === -1 ? 'sorted-desc' : 'sorted-asc') : '';
+      html += `<th class="${cls}" data-key="${col.key}">${col.label}</th>`;
+    }
+    html += '</tr></thead><tbody>';
+
+    for (const d of rows) {
+      const devCls = Math.abs(d.deviation) < 0.5 ? 'neutral' : d.deviation > 0 ? 'positive' : 'negative';
+      const devSign = d.deviation > 0 ? '+' : '';
+      const days = d.overdueDays >= 9999 ? 'Never' : `${d.overdueDays}d`;
+      html += `<tr>
+        <td class="num-col" style="color:${color}">${d.number}</td>
+        <td>${d.count}</td>
+        <td>${d.actualPct.toFixed(2)}%</td>
+        <td>${d.theoreticalPct.toFixed(2)}%</td>
+        <td class="deviation ${devCls}">${devSign}${d.deviation.toFixed(2)}%</td>
+        <td style="color:#8b949e">${days}</td>
+      </tr>`;
+    }
+    html += '</tbody></table>';
+    tableEl.innerHTML = html;
+
+    // Sort click handlers
+    tableEl.querySelectorAll('th').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.key;
+        if (sortCol === key) sortDir *= -1;
+        else { sortCol = key; sortDir = -1; }
+        render(data);
+      });
+    });
+  }
+
+  render(sorted);
+}
+
+// ── Recent draws ──────────────────────────────────────────
+function buildRecentDraws(draws, gameCfg, color, containerEl) {
+  const bonusLabel = gameCfg.bonus_label;
+  const recent = draws.slice(0, 10);
+
+  recent.forEach(draw => {
+    const row = document.createElement('div');
+    row.className = 'recent-row';
+
+    const meta = document.createElement('div');
+    meta.className = 'draw-meta';
+    const formatted = new Date(draw.date + 'T00:00:00').toLocaleDateString('en-ZA', {
+      day: '2-digit', month: 'short', year: 'numeric'
+    });
+    meta.innerHTML = `
+      <span class="draw-date">${formatted}</span>
+      ${draw.draw_number ? `<span class="draw-no">Draw #${draw.draw_number}</span>` : ''}
+    `;
+
+    const ballsDiv = document.createElement('div');
+    ballsDiv.className = 'balls';
+
+    draw.numbers.forEach(n => {
+      const b = document.createElement('span');
+      b.className = 'ball main';
+      b.style.setProperty('--game-color', color);
+      b.textContent = n;
+      ballsDiv.appendChild(b);
+    });
+
+    const bonusVal = draw[bonusLabel];
+    if (gameCfg.has_bonus && bonusVal !== undefined && bonusVal !== null) {
+      const sep = document.createElement('span');
+      sep.className = 'ball-separator';
+      sep.textContent = '+';
+      ballsDiv.appendChild(sep);
+
+      const b = document.createElement('span');
+      b.className = 'ball bonus';
+      b.style.setProperty('--game-color', color);
+      b.textContent = bonusVal;
+      b.title = bonusLabel === 'powerball' ? 'Powerball' : 'Bonus ball';
+      ballsDiv.appendChild(b);
+    }
+
+    row.appendChild(meta);
+    row.appendChild(ballsDiv);
+    containerEl.appendChild(row);
+  });
+}
+
+// ── Per-game panel renderer ───────────────────────────────
+function renderGame(gameId, gameData, uiCfg) {
+  const color = uiCfg.color;
+  const draws = gameData.draws || [];
+
+  const panel = document.getElementById(`panel-${gameId}`);
+  if (!panel) return;
+
+  // Set CSS game color variable
+  panel.style.setProperty('--game-color', color);
+
+  if (draws.length === 0) {
+    panel.innerHTML = `<div class="no-data">
+      No draw data found for ${gameData.label}.<br>
+      <small>Re-run <code>python scraper.py</code> and check <code>scraper-debug/</code> for details.</small>
+    </div>`;
+    return;
+  }
+
+  const stats = computeStats(draws, gameData);
+  stats.totalDraws = draws.length;
+  stats.lastSeen = stats.lastSeen;
+
+  // Pass to heatmap helper
+  const hmGameCfg = { totalDraws: draws.length, lastSeen: stats.lastSeen, theoreticalPct: stats.theoreticalPct };
+
+  // ── Stats cards ──────────────────────────────────────────
+  const cardsEl = panel.querySelector('.stats-cards');
+  const mostFreq = stats.mostFrequent;
+  const leastFreq = stats.leastFrequent;
+  const mostOverdue = stats.mostOverdue;
+
+  cardsEl.innerHTML = `
+    <div class="stat-card" style="--game-color:${color}">
+      <div class="label">Draws Analysed</div>
+      <div class="value">${draws.length}</div>
+      <div class="sub">${gameData.period_start || ''}  →  ${gameData.period_end || ''}</div>
+    </div>
+    <div class="stat-card" style="--game-color:${color}">
+      <div class="label">Hottest Number</div>
+      <div class="value">${mostFreq ? mostFreq.number : '—'}</div>
+      <div class="sub">${mostFreq ? `${mostFreq.count}× drawn (${mostFreq.actualPct.toFixed(1)}% of draws)` : ''}</div>
+    </div>
+    <div class="stat-card" style="--game-color:${color}">
+      <div class="label">Coldest Number</div>
+      <div class="value">${leastFreq ? leastFreq.number : '—'}</div>
+      <div class="sub">${leastFreq ? `${leastFreq.count}× drawn (${leastFreq.actualPct.toFixed(1)}% of draws)` : ''}</div>
+    </div>
+    <div class="stat-card" style="--game-color:${color}">
+      <div class="label">Most Overdue</div>
+      <div class="value">${mostOverdue ? mostOverdue.number : '—'}</div>
+      <div class="sub">${mostOverdue && mostOverdue.overdueDays < 9999 ? `${mostOverdue.overdueDays} days since last drawn` : 'Never in this period'}</div>
+    </div>
+  `;
+
+  // ── Heatmap ──────────────────────────────────────────────
+  const hmContainer = panel.querySelector('.heatmap-wrap');
+  hmContainer.innerHTML = '';
+  buildHeatmap(stats.sorted, gameData.ball_range[0], gameData.ball_range[1], uiCfg.cols, hmContainer, hmGameCfg);
+
+  // ── Bonus heatmap (Powerball only) ───────────────────────
+  const bonusWrap = panel.querySelector('.bonus-heatmap-wrap');
+  if (bonusWrap) {
+    bonusWrap.innerHTML = '';
+    if (stats.bonusSorted.length > 0) {
+      const pbRange = gameData.powerball_range || gameData.ball_range;
+      const pbHmCfg = { totalDraws: draws.length, lastSeen: stats.bonusLastSeen, theoreticalPct: stats.bonusSorted[0]?.theoreticalPct || 0 };
+      buildHeatmap(stats.bonusSorted, pbRange[0], pbRange[1], 10, bonusWrap, pbHmCfg);
+    }
+  }
+
+  // ── Frequency bar chart ──────────────────────────────────
+  const freqCanvas = panel.querySelector('.freq-chart');
+  if (freqCanvas) {
+    buildFreqChart(stats.sorted, gameId, color, freqCanvas);
+  }
+
+  // ── Doughnut: odd vs even ────────────────────────────────
+  const oeCanvas = panel.querySelector('.oe-chart');
+  if (oeCanvas) {
+    buildDoughnut(
+      oeCanvas,
+      ['Odd', 'Even'],
+      [stats.oddCount, stats.evenCount],
+      [color + 'dd', color + '55'],
+      `oe-${gameId}`
+    );
+  }
+
+  // ── Doughnut: high vs low ────────────────────────────────
+  const hlCanvas = panel.querySelector('.hl-chart');
+  if (hlCanvas) {
+    const mid = Math.floor((gameData.ball_range[0] + gameData.ball_range[1]) / 2);
+    buildDoughnut(
+      hlCanvas,
+      [`Low (≤${mid})`, `High (>${mid})`],
+      [stats.lowCount, stats.highCount],
+      ['#58a6ff55', '#58a6ffdd'],
+      `hl-${gameId}`
+    );
+  }
+
+  // ── Probability table ────────────────────────────────────
+  const tableContainer = panel.querySelector('.prob-table');
+  if (tableContainer) {
+    buildTable(stats.sorted, gameId, color, tableContainer);
+  }
+
+  // ── Bonus table ───────────────────────────────────────────
+  const bonusTable = panel.querySelector('.bonus-table');
+  if (bonusTable && stats.bonusSorted.length > 0) {
+    buildTable(stats.bonusSorted, `${gameId}-bonus`, color, bonusTable);
+  }
+
+  // ── Recent draws ─────────────────────────────────────────
+  const recentBody = panel.querySelector('.recent-body');
+  if (recentBody) {
+    recentBody.innerHTML = '';
+    buildRecentDraws(draws, gameData, color, recentBody);
+  }
+}
+
+// ── Panel HTML template ───────────────────────────────────
+function createPanelHTML(gameId, gameData) {
+  const hasBonus = gameData.has_bonus;
+  const isPowerball = gameData.bonus_label === 'powerball';
+  const bonusLabel = isPowerball ? 'Powerball Ball' : 'Bonus Ball';
+
+  return `
+    <div class="stats-cards"></div>
+
+    <div class="section-title">Frequency Heatmap — All Balls</div>
+    <div class="heatmap-wrap"></div>
+
+    ${hasBonus && isPowerball ? `
+      <div class="section-title bonus-section">${bonusLabel} Heatmap</div>
+      <div class="heatmap-wrap bonus-heatmap-wrap"></div>
+    ` : ''}
+
+    <div class="section-title">Top 15 Numbers &amp; Distributions</div>
+    <div class="charts-row">
+      <div class="chart-card">
+        <h3>Top 15 — Times Drawn</h3>
+        <div class="chart-wrap" style="height:340px">
+          <canvas class="freq-chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Odd vs Even</h3>
+        <div class="chart-wrap" style="height:220px">
+          <canvas class="oe-chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Low vs High Half</h3>
+        <div class="chart-wrap" style="height:220px">
+          <canvas class="hl-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Probability Table — All Balls</div>
+    <div class="table-wrap">
+      <div class="prob-table"></div>
+    </div>
+
+    ${hasBonus && isPowerball ? `
+      <div class="section-title">Probability Table — ${bonusLabel}s</div>
+      <div class="table-wrap">
+        <div class="bonus-table"></div>
+      </div>
+    ` : ''}
+
+    <div class="section-title">Recent 10 Draws</div>
+    <div class="recent-wrap">
+      <div class="recent-header" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? '' : 'none'">
+        <h3>Draw History</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="recent-body"></div>
+    </div>
+  `;
+}
+
+// ── Tab setup ─────────────────────────────────────────────
+function setupTabs(gameIds, data) {
+  const tabsEl = document.getElementById('tabs');
+  const panelsEl = document.getElementById('panels');
+  const renderedGames = new Set();
+
+  function showGame(activeId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+
+    const btn = document.querySelector(`[data-game="${activeId}"]`);
+    const panel = document.getElementById(`panel-${activeId}`);
+    if (!btn || !panel) return;
+
+    const color = GAME_CONFIG[activeId]?.color || '#3fb950';
+    btn.style.setProperty('--game-color', color);
+    btn.classList.add('active');
+    panel.classList.add('active');
+
+    // Lazy render: only build charts when tab is first shown
+    if (!renderedGames.has(activeId)) {
+      renderedGames.add(activeId);
+      const gameData = data.games[activeId];
+      const uiCfg = GAME_CONFIG[activeId];
+      // Inject period info into gameData for cards
+      gameData.period_start = data.period_start;
+      gameData.period_end = data.period_end;
+      renderGame(activeId, gameData, uiCfg);
+    }
+  }
+
+  gameIds.forEach((gameId, i) => {
+    const uiCfg = GAME_CONFIG[gameId];
+    const label = data.games[gameId]?.label || uiCfg?.label || gameId;
+
+    // Tab button
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn';
+    btn.dataset.game = gameId;
+    btn.textContent = label;
+    btn.style.setProperty('--game-color', uiCfg?.color || '#3fb950');
+    btn.addEventListener('click', () => showGame(gameId));
+    tabsEl.appendChild(btn);
+
+    // Panel
+    const panel = document.createElement('div');
+    panel.className = 'game-panel';
+    panel.id = `panel-${gameId}`;
+    panel.style.setProperty('--game-color', uiCfg?.color || '#3fb950');
+    panel.innerHTML = createPanelHTML(gameId, data.games[gameId]);
+    panelsEl.appendChild(panel);
+  });
+
+  // Show first tab
+  showGame(gameIds[0]);
+}
+
+// ── Bootstrap ─────────────────────────────────────────────
+async function init() {
+  let data;
+  try {
+    const resp = await fetch('lotto-data.json');
+    if (!resp.ok) {
+      showError('not_found');
+      return;
+    }
+    data = await resp.json();
+  } catch (err) {
+    const isCors = err instanceof TypeError && (
+      err.message.includes('fetch') || err.message.includes('Failed')
+    );
+    showError(isCors ? 'cors' : 'generic', err.message);
+    return;
+  }
+
+  document.getElementById('loading').style.display = 'none';
+
+  // Populate meta row
+  if (data.generated_at) {
+    const d = new Date(data.generated_at);
+    document.getElementById('meta-updated').textContent = d.toLocaleString('en-ZA');
+  }
+  if (data.period_start && data.period_end) {
+    document.getElementById('meta-period').textContent =
+      `${data.period_start} → ${data.period_end}`;
+  }
+
+  const gameIds = Object.keys(data.games);
+  if (gameIds.length === 0) {
+    showError('generic', 'No game data found in lotto-data.json');
+    return;
+  }
+
+  setupTabs(gameIds, data);
+}
+
+init();
+</script>
+</body>
+</html>
